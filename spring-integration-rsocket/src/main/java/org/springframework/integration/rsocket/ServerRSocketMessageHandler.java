@@ -142,10 +142,10 @@ public class ServerRSocketMessageHandler extends IntegrationRSocketMessageHandle
 						RSocketRequester.class);
 		Assert.notNull(rsocketRequester, "'rsocketRequester' can not be null");
 		Assert.state(rsocketRequesterKey != null,
-				"The 'clientRSocketKeyStrategy' must not return null for the connection setup: " + messageHeaders);
+				() -> "The 'clientRSocketKeyStrategy' must not return null for the connection setup: " + messageHeaders);
 		RSocketRequester replacedRequester = this.clientRSocketRequesters.put(rsocketRequesterKey, rsocketRequester);
-		if (replacedRequester != null && replacedRequester != rsocketRequester && logger.isInfoEnabled()) {
-			logger.info("The RSocketRequester for key [" + rsocketRequesterKey + "] has been replaced " +
+		if (replacedRequester != null && replacedRequester != rsocketRequester) {
+			logger.debug("The RSocketRequester for key [" + rsocketRequesterKey + "] has been replaced " +
 					"by the newly connected one.");
 		}
 		removeOnClose(rsocketRequesterKey, rsocketRequester);
